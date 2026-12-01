@@ -39,6 +39,8 @@ Backend-Development/
 - `Lab/Exp15`, `Lab/Exp15(v2)`, and `Lab/ExpUV`: Django applications.
 - `Lab/Exam/eisenhower-todo`: Dockerized Express/MongoDB task application with
   GitHub Actions configuration.
+- `exam-docker-todo-app`: Dockerized Python Todo CRUD application with
+  persistent JSON-volume storage.
 
 ### Theory implementations
 
