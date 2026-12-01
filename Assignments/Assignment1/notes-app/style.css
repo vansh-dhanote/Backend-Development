@@ -1,0 +1,256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #222;
+    padding: 40px 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+/* General inputs */
+
+textarea,
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background-color: white;
+    color: #222;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Add note form */
+
+.note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Buttons */
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+#addNoteBtn {
+    background-color: #333;
+    color: white;
+}
+
+/* Search + Filter */
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.controls input {
+    flex: 2;
+}
+
+.controls select {
+    flex: 1;
+}
+
+/* Import / Export */
+
+.file-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.file-controls button {
+    background-color: #555;
+    color: white;
+}
+
+/* Notes */
+
+#notesContainer {
+    margin-top: 25px;
+}
+
+.note {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #fafafa;
+
+    cursor: grab;
+
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.note:active {
+    cursor: grabbing;
+}
+
+.note.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.note-text {
+    font-size: 16px;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+}
+
+/* Completed note */
+
+.note.completed .note-text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.note-date {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Category */
+
+.note-category {
+    display: inline-block;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+
+    background-color: #eee;
+    border-radius: 12px;
+
+    font-size: 12px;
+}
+
+/* Actions */
+
+.note-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    background-color: #ddd;
+}
+
+.delete-btn {
+    background-color: #ddd;
+}
+
+.complete-btn {
+    background-color: #ddd;
+}
+
+/* Dark mode */
+
+body.dark {
+    background-color: #181818;
+    color: #eee;
+}
+
+body.dark .container {
+    background-color: #242424;
+}
+
+body.dark textarea,
+body.dark input,
+body.dark select {
+    background-color: #333;
+    color: #eee;
+    border-color: #555;
+}
+
+body.dark .note {
+    background-color: #303030;
+    border-color: #555;
+}
+
+body.dark .note-category {
+    background-color: #444;
+}
+
+body.dark .note-date {
+    color: #aaa;
+}
+
+body.dark .edit-btn,
+body.dark .delete-btn,
+body.dark .complete-btn {
+    background-color: #444;
+    color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .file-controls {
+        flex-direction: column;
+    }
+}
