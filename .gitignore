@@ -1,1 +1,8 @@
 node_modules/
+.vscode/
+.postman/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+desktop.ini
