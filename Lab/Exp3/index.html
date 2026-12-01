@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Page</title>
+
+    <style>
+
+        /* ========================================
+           BASIC RESET
+        ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* ========================================
+           BODY
+        ======================================== */
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+
+            /* Helps keep footer at bottom */
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* ========================================
+           NAVIGATION BAR
+        ======================================== */
+
+        nav {
+            background-color: #222;
+            padding: 10px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        /* Logo */
+
+        nav .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+
+        /* Navigation Links Container */
+
+        nav ul {
+            list-style: none;
+
+            display: flex;
+
+            gap: 20px;
+        }
+
+
+        /* Navigation Links */
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+
+            padding: 5px 10px;
+
+            border-radius: 4px;
+        }
+
+
+        /* Navigation Hover Effect */
+
+        nav ul li a:hover {
+            background-color: #555;
+        }
+
+
+        /* ========================================
+           HEADER
+        ======================================== */
+
+        .header {
+            background-color: #333;
+            color: white;
+
+            text-align: center;
+
+            padding: 40px 20px;
+        }
+
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+
+        /* ========================================
+           CARD CONTAINER - CSS GRID
+        ======================================== */
+
+        .container {
+
+            display: grid;
+
+            /* Default Desktop Layout - 3 Columns */
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+
+            padding: 20px;
+
+            /* Pushes footer to bottom */
+            flex: 1;
+        }
+
+
+        /* ========================================
+           CARDS
+        ======================================== */
+
+        .card {
+
+            background-color: white;
+
+            border-radius: 8px;
+
+            padding: 20px;
+
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .card h2 {
+            margin-bottom: 10px;
+
+            color: #333;
+        }
+
+
+        .card p {
+            line-height: 1.6;
+
+            color: #666;
+        }
+
+
+        /* ========================================
+           RESPONSIVE IMAGE
+        ======================================== */
+
+        .card img {
+
+            /* Image will never exceed card width */
+            max-width: 100%;
+
+            /* Maintains original image ratio */
+            height: auto;
+
+            display: block;
+
+            margin-top: 15px;
+
+            border-radius: 6px;
+        }
+
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+
+        footer {
+
+            background-color: #333;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 15px;
+        }
+
+
+        /* ========================================
+           TABLET BREAKPOINT
+           Screens <= 768px
+           2 Column Layout
+        ======================================== */
+
+        @media (max-width: 768px) {
+
+            .container {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+
+            .header h1 {
+
+                font-size: 1.2rem;
+
+            }
+
+
+            nav ul {
+
+                gap: 10px;
+
+            }
+
+        }
+
+
+        /* ========================================
+           PHONE BREAKPOINT
+           Screens <= 480px
+           Single Column Layout
+        ======================================== */
+
+        @media (max-width: 480px) {
+
+            .container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            nav {
+
+                flex-direction: column;
+
+                gap: 10px;
+
+            }
+
+
+            nav ul {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+            }
+
+        }
+
+
+        /* ========================================
+           LARGE DESKTOP BREAKPOINT
+           Screens > 1024px
+           4 Column Layout
+        ======================================== */
+
+        @media (min-width: 1025px) {
+
+            .container {
+
+                grid-template-columns: repeat(4, 1fr);
+
+            }
+
+        }
+
+
+        /* ========================================
+           DARK MODE
+        ======================================== */
+
+        @media (prefers-color-scheme: dark) {
+
+            body {
+
+                background-color: #1a1a1a;
+
+                color: #e0e0e0;
+
+            }
+
+
+            .card {
+
+                background-color: #2a2a2a;
+
+            }
+
+
+            .card h2 {
+
+                color: #e0e0e0;
+
+            }
+
+
+            .card p {
+
+                color: #e0e0e0;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         NAVIGATION BAR
+    ========================================= -->
+
+    <nav>
+
+        <div class="logo">
+            MySite
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="#">Home</a>
+            </li>
+
+            <li>
+                <a href="#">About</a>
+            </li>
+
+            <li>
+                <a href="#">Services</a>
+            </li>
+
+            <li>
+                <a href="#">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <div class="header">
+
+        <h1>My Responsive Page</h1>
+
+        <p>
+            Resize the browser window to see the layout change
+        </p>
+
+    </div>
+
+
+
+    <!-- ========================================
+         CARDS
+    ========================================= -->
+
+    <div class="container">
+
+
+        <!-- Card 1 -->
+
+        <div class="card">
+
+            <h2>Card 1</h2>
+
+            <p>
+                On desktop, I am part of a multi-column grid.
+                On tablet the layout changes to two columns,
+                and on phone I take the full width.
+            </p>
+
+            <!-- Responsive Image -->
+            <img
+                src="image.jpg"
+                alt="Responsive Example Image"
+            >
+
+        </div>
+
+
+
+        <!-- Card 2 -->
+
+        <div class="card">
+
+            <h2>Card 2</h2>
+
+            <p>
+                Media queries let us redefine the grid
+                at different screen-size breakpoints.
+            </p>
+
+            <img
+                src="image.jpg"
+                alt="Responsive Example Image"
+            >
+
+        </div>
+
+
+
+        <!-- Card 3 -->
+
+        <div class="card">
+
+            <h2>Card 3</h2>
+
+            <p>
+                This responsive webpage uses pure HTML
+                and CSS without any external framework.
+            </p>
+
+            <img
+                src="image.jpg"
+                alt="Responsive Example Image"
+            >
+
+        </div>
+
+
+
+        <!-- Card 4 -->
+
+        <div class="card">
+
+            <h2>Card 4</h2>
+
+            <p>
+                This fourth card demonstrates the
+                four-column layout used on screens
+                larger than 1024 pixels.
+            </p>
+
+            <img
+                src="image.jpg"
+                alt="Responsive Example Image"
+            >
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 My Responsive Page
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
