@@ -1,14 +1,174 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Backend Development - Vansh Dhanote</title></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Backend Development | Vansh Dhanote</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#17171c;--line:#292930;--muted:#9696a3;--text:#f4f4f5;--accent:#a78bfa;--green:#86efac}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#282044 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}.shell{max-width:1180px;margin:auto;padding:28px 24px 64px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:52px}.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.2px}.mark{width:36px;height:36px;border:1px solid #514477;background:#211a35;border-radius:11px;display:grid;place-items:center;color:#c4b5fd;font-weight:800}
+    .github{border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:#ddd;font-size:13px}.github:hover,.button:hover{border-color:#77708d;background:#1d1b25}
+    .eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}
+    h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-2.7px;margin:12px 0 16px;max-width:760px}
+    .intro{color:#b4b4be;max-width:650px;font-size:16px;margin:0}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);font-size:13px;font-weight:600}
+    .button.primary{background:#6d52b5;border-color:#8068c4;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:38px 0 44px}.stat{background:#111114cc;border:1px solid var(--line);border-radius:15px;padding:17px 19px}.stat strong{font-size:25px;display:block;letter-spacing:-.7px}.stat span{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.section-head h2{font-size:23px;letter-spacing:-.7px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);outline:none}.search:focus{border-color:#8b75c5}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:#c4c4ce;padding:9px 12px;border-radius:9px;cursor:pointer;font:inherit;font-size:12px}.filter.active{background:#2b2240;border-color:#6f5a9c;color:#e9ddff}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#15151a,#101014);border:1px solid var(--line);border-radius:15px;padding:18px;min-height:175px;display:flex;flex-direction:column;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#62527f}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#c4b5fd;background:#28213a;padding:5px 8px;border-radius:6px}.folder{font-size:11px;color:#858591}.card h3{font-size:16px;margin:0 0 7px;letter-spacing:-.2px}.card p{font-size:12px;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}.card-links{display:flex;gap:8px;margin-top:auto}.card-links a{font-size:12px;color:#d8c9ff}.card-links a:hover{text-decoration:underline}.empty{grid-column:1/-1;padding:34px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+    .status{font-size:12px;color:var(--muted);margin:0 0 15px}.status .dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px}.status.error .dot{background:#fca5a5}
+    footer{border-top:1px solid var(--line);margin-top:54px;padding-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.shell{padding:20px 16px 44px}header{margin-bottom:38px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+  </style>
+</head>
 <body>
-  <h1>Backend Development</h1>
-  <p>Vansh Dhanote, SAP 590014007</p>
-  <ul>
-    <li><a href="https://github.com/vansh-dhanote/Backend-Development/tree/main/Lab/Exp1">Experiment 1</a></li>
-    <li><a href="https://github.com/vansh-dhanote/Backend-Development/tree/main/Lab/Exp2">Experiment 2</a></li>
-    <li><a href="https://github.com/vansh-dhanote/Backend-Development/tree/main/Lab/Exp12A">Experiment 12A</a></li>
-    <li><a href="https://github.com/vansh-dhanote/Backend-Development/tree/main/Theory/Unit1/Lecture3">Theory Unit 1, Lecture 3</a></li>
-  </ul>
+<div class="shell">
+  <header>
+    <a class="brand" href="#"><span class="mark">V</span><span>Vansh Dhanote <span style="color:#777;font-weight:400">/ coursework</span></span></a>
+    <a class="github" href="https://github.com/vansh-dhanote/Backend-Development" target="_blank" rel="noreferrer">↗ Open repository</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">B.Tech CSE · Backend Development</div>
+    <h1>One place for all<br>the coursework.</h1>
+    <p class="intro">A searchable index of lab work, theory implementations and assignments. Open a report or jump straight into its source files on GitHub.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="#coursework">Explore coursework ↓</a>
+      <a class="button" href="https://github.com/vansh-dhanote/Backend-Development" target="_blank" rel="noreferrer">View source on GitHub ↗</a>
+    </div>
+
+    <section class="stats" aria-label="Repository summary">
+      <div class="stat"><strong id="totalCount">—</strong><span>Indexed items</span></div>
+      <div class="stat"><strong>3</strong><span>Coursework sections</span></div>
+      <div class="stat"><strong>Live</strong><span>Synced from public GitHub repository</span></div>
+    </section>
+
+    <section id="coursework">
+      <div class="section-head">
+        <div><h2>Coursework library</h2><p>Browse by category or search for a topic, experiment or report.</p></div>
+      </div>
+      <p class="status" id="status"><span class="dot"></span>Loading files from GitHub…</p>
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Search experiments, units, assignments…" aria-label="Search coursework">
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="Lab">Lab</button>
+          <button class="filter" data-filter="Theory">Theory</button>
+          <button class="filter" data-filter="Assignments">Assignments</button>
+        </div>
+      </div>
+      <div class="grid" id="cards" aria-live="polite"><div class="empty">Fetching repository contents…</div></div>
+    </section>
+  </main>
+  <footer><span>Built for Backend Development coursework</span><span>© <span id="year"></span> Vansh Dhanote · GitHub Pages</span></footer>
+</div>
+<script>
+  const OWNER = "vansh-dhanote";
+  const REPO = "Backend-Development";
+  const BRANCH = "main";
+  const BASE = `https://github.com/${OWNER}/${REPO}`;
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+  let items = [];
+  let activeFilter = "All";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const ignored = new Set([".gitkeep", ".DS_Store", "package-lock.json", "Pipfile.lock"]);
+  const pretty = path => path.split("/").pop().replace(/\.[^.]+$/, "").replace(/[_-]/g," ").replace(/\bexp\b/i,"Experiment ").replace(/\b\w/g,c=>c.toUpperCase());
+  const categoryFor = path => {
+    const root = path.split("/")[0].toLowerCase();
+    if (root === "lab") return "Lab";
+    if (root === "theory") return "Theory";
+    if (root === "assignments") return "Assignments";
+    return null;
+  };
+  const folderUrl = path => `${BASE}/tree/${BRANCH}/${path.split("/").slice(0,-1).join("/")}`;
+  const fileUrl = path => `${BASE}/blob/${BRANCH}/${path}`;
+  const reportFiles = tree => tree.filter(x => x.type === "blob" && /(^|\/)(readme|report|index)\.(md|pdf|html)$/i.test(x.path));
+  function makeItems(tree) {
+    const result = [];
+    const roots = ["Lab","Theory","Assignments"];
+    for (const root of roots) {
+      const nodes = tree.filter(x => x.type === "tree" && x.path.startsWith(root + "/"));
+      const rootFiles = tree.filter(x => x.type === "blob" && x.path.startsWith(root + "/"));
+      const dirs = [...new Set(nodes.map(x => x.path))].filter(p => !nodes.some(n => n.path !== p && p.startsWith(n.path + "/")));
+      for (const dir of dirs) {
+        const files = tree.filter(x => x.type === "blob" && x.path.startsWith(dir + "/"));
+        const reports = reportFiles(files);
+        const report = reports.find(x => /readme|report/i.test(x.path)) || reports[0];
+        const path = report?.path || files.find(x => /\.(pdf|docx?)$/i.test(x.path))?.path || null;
+        const label = pretty(dir);
+        result.push({
+          title: label,
+          category: root,
+          path: dir,
+          description: report ? "Report or documentation available" : files.length ? `${files.length} file${files.length===1?"":"s"} in this coursework folder` : "Coursework folder",
+          reportUrl: path ? fileUrl(path) : null,
+          folderUrl: `${BASE}/tree/${BRANCH}/${dir}`
+        });
+      }
+      for (const file of rootFiles.filter(x => !ignored.has(x.path.split("/").pop()))) {
+        if (/\.(md|pdf|docx?)$/i.test(file.path)) result.push({
+          title: pretty(file.path), category: root, path: file.path,
+          description: "Document in repository", reportUrl: fileUrl(file.path), folderUrl: folderUrl(file.path)
+        });
+      }
+    }
+    const seen = new Set();
+    return result.filter(x => { const key=x.category+"|"+x.path; if(seen.has(key)) return false; seen.add(key); return true; })
+      .sort((a,b)=>["Lab","Theory","Assignments"].indexOf(a.category)-["Lab","Theory","Assignments"].indexOf(b.category) || a.title.localeCompare(b.title));
+  }
+  function render() {
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const shown = items.filter(x => (activeFilter==="All" || x.category===activeFilter) &&
+      `${x.title} ${x.category} ${x.path} ${x.description}`.toLowerCase().includes(q));
+    document.getElementById("totalCount").textContent = items.length;
+    const cards = document.getElementById("cards");
+    if (!shown.length) { cards.innerHTML = '<div class="empty">No matching coursework found. Try another search or category.</div>'; return; }
+    cards.innerHTML = shown.map(x => `
+      <article class="card">
+        <div class="card-top"><span class="tag">${x.category}</span><span class="folder">${x.path.split("/").length > 2 ? "SUBFOLDER" : "COURSEWORK"}</span></div>
+        <h3>${escapeHtml(x.title)}</h3>
+        <p>${escapeHtml(x.description)}<br><span style="color:#73737e">${escapeHtml(x.path)}</span></p>
+        <div class="card-links">
+          ${x.reportUrl ? `<a href="${x.reportUrl}" target="_blank" rel="noreferrer">Open report ↗</a>` : ""}
+          <a href="${x.folderUrl}" target="_blank" rel="noreferrer">View files ↗</a>
+        </div>
+      </article>`).join("");
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  document.getElementById("search").addEventListener("input", render);
+  document.getElementById("filters").addEventListener("click", e => {
+    const b=e.target.closest("button[data-filter]"); if(!b) return;
+    activeFilter=b.dataset.filter;
+    document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));
+    render();
+  });
+
+  async function load() {
+    const status = document.getElementById("status");
+    try {
+      const response = await fetch(API, {headers:{"Accept":"application/vnd.github+json"}});
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      const data = await response.json();
+      if (data.truncated) throw new Error("Repository tree is too large for automatic indexing.");
+      items = makeItems(data.tree);
+      status.innerHTML = `<span class="dot"></span>Showing ${items.length} items from ${OWNER}/${REPO}`;
+      render();
+    } catch (err) {
+      status.classList.add("error");
+      status.innerHTML = `<span class="dot"></span>Could not load the live file list. Open the repository directly below.`;
+      document.getElementById("cards").innerHTML = `
+        <div class="empty">GitHub's public file index could not be loaded in this browser.<br>
+        <a style="color:#d8c9ff" href="${BASE}" target="_blank" rel="noreferrer">Open Backend-Development repository ↗</a></div>`;
+      console.error(err);
+    }
+  }
+  load();
+</script>
 </body>
 </html>
